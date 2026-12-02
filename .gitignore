@@ -1,0 +1,18 @@
+# À fusionner avec le .gitignore de votre dépôt
+# Secrets et configuration locale : jamais versionnés
+.env.local
+.env.*.local
+# Dépendances et artefacts
+node_modules/
+vendor/
+var/
+dist/
+# Recette automatisée
+test-results/
+playwright-report/
+
+# OS / éditeurs
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
