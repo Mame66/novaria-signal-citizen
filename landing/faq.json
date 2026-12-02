@@ -1,0 +1,26 @@
+[
+  {
+    "question": "C'est une urgence ?",
+    "answer": "Novaria Signal ne traite pas les urgences. En cas de danger immédiat, appelez le 112."
+  },
+  {
+    "question": "Qu'est-ce que je peux signaler ?",
+    "answer": "Un problème dans l'espace public : éclairage, voirie, propreté ou mobilier urbain (banc, poubelle, panneau)."
+  },
+  {
+    "question": "Comment suivre mon signalement ?",
+    "answer": "Après l'envoi, vous recevez une référence (par exemple SIG-011). La page « Mes signalements » affiche son statut : Déposé, En cours de traitement, Résolu ou Non retenu."
+  },
+  {
+    "question": "Combien de temps faut-il pour traiter un signalement ?",
+    "answer": "Cela dépend du problème. Un agent prend généralement en charge les nouveaux signalements sous quelques jours ouvrés."
+  },
+  {
+    "question": "Pourquoi mon signalement est-il « Non retenu » ?",
+    "answer": "Le problème ne relève pas de la mairie ou a déjà été signalé. Vous pouvez contacter la mairie pour plus d'informations."
+  },
+  {
+    "question": "Comment contacter la mairie ?",
+    "answer": "Par téléphone au 01 23 45 67 89 (numéro fictif), du lundi au vendredi de 9 h à 17 h."
+  }
+]
