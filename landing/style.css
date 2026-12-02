@@ -1,0 +1,215 @@
+/* GENERAL */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #F3F7FA;
+    color: #263746;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    color: #17324D;
+}
+
+/* FOCUS CLAVIER */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 2px solid #D97706;
+    outline-offset: 3px;
+}
+
+/* LIEN D'EVITEMENT */
+.lien-evitement {
+    position: absolute;
+    left: -9999px;
+}
+
+.lien-evitement:focus {
+    left: 10px;
+    top: 10px;
+    background-color: white;
+    padding: 10px;
+    z-index: 10;
+}
+
+/* HEADER ET NAVIGATION */
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 1rem;
+}
+
+.logo {
+    color: #17324D;
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.menu-bouton {
+    padding: 0.6rem 1rem;
+    border: 1px solid #17324D;
+    background-color: white;
+    cursor: pointer;
+}
+
+/* Menu fermé */
+.js .navigation__liste[data-ouvert="false"] {
+    display: none;
+}
+
+/* Sans JavaScript, on masque le bouton Menu */
+html:not(.js) .menu-bouton {
+    display: none;
+}
+
+.navigation__liste {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    width: 100%;
+}
+
+.navigation__liste li {
+    margin: 0.7rem 0;
+}
+
+.navigation__liste a {
+    color: #17324D;
+    text-decoration: none;
+}
+
+/* CONTENU PRINCIPAL */
+main {
+    padding: 1rem;
+}
+
+.hero,
+.fonctionnement,
+.faq {
+    background-color: white;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+}
+
+.hero {
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 2rem;
+}
+
+.hero__texte {
+    max-width: 650px;
+    margin: 1rem auto;
+}
+
+/* BOUTONS */
+.bouton {
+    display: inline-block;
+    padding: 0.8rem 1.2rem;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.bouton--accent {
+    background-color: #087F8C;
+    color: white;
+}
+
+.bouton--secondaire {
+    background-color: #17324D;
+    color: white;
+    border: none;
+}
+
+/* ETAPES */
+.etapes {
+    padding-left: 1.5rem;
+}
+
+.etape {
+    background-color: #F3F7FA;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 5px;
+}
+
+.etapes {
+    list-style: none;
+
+}
+
+/* FAQ */
+.faq details {
+    border-bottom: 1px solid #ddd;
+    padding: 1rem 0;
+}
+
+.faq summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* FOOTER */
+.site-footer {
+    background-color: #17324D;
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+/* ECRANS PLUS GRANDS */
+@media (min-width: 48rem) {
+    .site-header {
+        flex-wrap: nowrap;
+    }
+
+    .menu-bouton {
+        display: none;
+    }
+
+    .navigation__liste {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        width: auto;
+        margin: 0;
+    }
+
+    main {
+        max-width: 72rem;
+        margin: auto;
+    }
+
+    .hero {
+        padding: 3rem;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .etapes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+    }
+
+    .etape {
+        margin-bottom: 0;
+    }
+}
