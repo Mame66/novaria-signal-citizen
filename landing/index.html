@@ -4,7 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Novaria Signal</title>
+  <title>Novaria Signal – Signalez un problème dans votre ville</title>
+  <meta name="description"
+    content="Novaria Signal permet aux habitants de signaler un problème dans l'espace public et de suivre sa résolution par la mairie.">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -33,11 +35,24 @@
 
     <section aria-labelledby="titre-fonctionnement">
       <h2 id="titre-fonctionnement">Comment ça marche</h2>
-      <ol class="etapes">
-        <li>Je signale le problème.</li>
-        <li>Un agent de la mairie le prend en charge.</li>
-        <li>Je suis son avancement avec ma référence.</li>
-      </ol>
+      <!-- Liste ordonnée : l'ordre des étapes fait partie du sens -->
+      <ul class="etapes">
+        <li class="etape">
+          <h3>1. Je signale</h3>
+          <p>Je décris le problème, je choisis une catégorie et le quartier concerné.</p>
+        </li>
+        <li class="etape">
+          <h3>2. La mairie traite</h3>
+          <p>Un agent du service concerné prend en charge mon signalement.</p>
+        </li>
+        <li class="etape">
+          <h3>3. Je suis l'avancement</h3>
+          <p>Avec ma référence (par exemple SIG-011), je vois le statut évoluer jusqu'à la résolution.</p>
+        </li>
+      </ul>
+      <a class="bouton bouton--accent" href="http://127.0.0.1:8000/signalements/nouveau">
+        Signaler un problème
+      </a>
     </section>
 
     <section aria-labelledby="titre-faq">

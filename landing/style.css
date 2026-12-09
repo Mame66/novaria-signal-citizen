@@ -1,0 +1,231 @@
+
+:root {
+    --couleur-primaire: #17324D;
+    --couleur-accent: #087F8C;
+    --couleur-focus: #D97706;
+    --couleur-texte: #263746;
+    --couleur-fond: #F3F7FA;
+    --couleur-blanc: #FFFFFF;
+    --couleur-bordure: #DDDDDD;
+    --rayon: 8px;
+}
+
+/* ===== mobile fist ===== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--couleur-primaire);
+}
+
+/* ===== focus clavier ===== */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--couleur-focus);
+    outline-offset: 3px;
+}
+
+/* ===== Lien ===== */
+.lien-evitement {
+    position: absolute;
+    left: -9999px;
+}
+
+.lien-evitement:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 10;
+    padding: 0.6rem;
+    background-color: var(--couleur-blanc);
+}
+
+/* ===== en-tete et navigation ===== */
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: var(--couleur-blanc);
+}
+
+.logo {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--couleur-primaire);
+    text-decoration: none;
+}
+
+.menu-bouton {
+    padding: 0.6rem 1rem;
+    font: inherit;
+    color: var(--couleur-primaire);
+    background-color: var(--couleur-blanc);
+    border: 1px solid var(--couleur-primaire);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.navigation__liste {
+    width: 100%;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.navigation__liste li {
+    margin: 0.7rem 0;
+}
+
+.navigation__liste a {
+    color: var(--couleur-primaire);
+    text-decoration: none;
+}
+
+/* Menu replié */
+.js .navigation__liste[data-ouvert="false"] {
+    display: none;
+}
+html:not(.js) .menu-bouton {
+    display: none;
+}
+
+/* ===== main  ===== */
+main {
+    padding: 1rem;
+}
+
+.hero,
+.fonctionnement,
+.faq {
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    background-color: var(--couleur-blanc);
+    border-radius: var(--rayon);
+}
+
+.hero {
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 2rem;
+}
+
+.hero__texte {
+    max-width: 40rem;
+    margin: 1rem auto;
+}
+
+/* ===== Boutons ===== */
+.bouton {
+    display: inline-block;
+    padding: 0.8rem 1.2rem;
+    font: inherit;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.bouton--accent {
+    color: var(--couleur-blanc);
+    background-color: var(--couleur-accent);
+}
+
+.bouton--secondaire {
+    color: var(--couleur-blanc);
+    background-color: var(--couleur-primaire);
+}
+
+/* ===== Étapes ===== */
+.etapes {
+    padding: 0;
+    list-style: none;
+}
+
+.etape {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background-color: var(--couleur-fond);
+    border-radius: 5px;
+}
+
+/* ===== FAQ ===== */
+.faq details {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.faq summary {
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ===== Pied de page ===== */
+.site-footer {
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--couleur-blanc);
+    background-color: var(--couleur-primaire);
+}
+
+/* ===== Écrans plus grand (à partir de 48 rem ≈ 768 px) ===== */
+@media (min-width: 48rem) {
+    .site-header {
+        flex-wrap: nowrap;
+    }
+
+    .menu-bouton {
+        display: none;
+    }
+
+    .navigation__liste,
+    .js .navigation__liste[data-ouvert] {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        width: auto;
+        margin: 0;
+    }
+
+    .navigation__liste li {
+        margin: 0;
+    }
+
+    main {
+        max-width: 72rem;
+        margin: 0 auto;
+    }
+
+    .hero {
+        padding: 3rem;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .etapes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+    }
+
+    .etape {
+        margin-bottom: 0;
+    }
+}
