@@ -4,99 +4,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Novaria Signal – Signalez un problème dans votre ville</title>
-  <meta name="description" content="Novaria Signal permet aux habitants de signaler un problème dans l'espace public et de suivre sa résolution par la mairie.">
+  <title>Novaria Signal</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 
 <body>
-  <!-- Premier élément focalisable : permet de sauter le menu au clavier -->
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
   <header class="site-header">
-    <a class="logo" href="#accueil">Novaria Signal</a>
-
-    <nav class="navigation" aria-label="Navigation principale">
-      <!-- Masqué si le JavaScript ne s'exécute pas (amélioration progressive) -->
-      <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu-principal">
-        <span class="menu-bouton__icone" aria-hidden="true"></span>
-        Menu
-      </button>
+    <p class="logo">Novaria Signal</p>
+    <nav aria-label="Navigation principale">
+      <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
       <ul id="menu-principal" class="navigation__liste">
         <li><a href="#titre-fonctionnement">Comment ça marche</a></li>
         <li><a href="#titre-faq">Questions fréquentes</a></li>
-        <!-- Adresse de développement du dashboard React (voir README) -->
-        <li><a href="http://127.0.0.1:5173/">Accès agents</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="contenu" tabindex="-1">
 
-    <section id="accueil" class="hero" aria-labelledby="titre-principal">
+    <section class="hero" aria-labelledby="titre-principal">
       <h1 id="titre-principal">Un problème dans votre rue ? Signalez-le à la mairie.</h1>
-      <p class="hero__texte">
-        Lampadaire éteint, nid-de-poule, dépôt sauvage, banc cassé : en deux minutes, vous
-        prévenez les services de la ville et vous suivez le traitement de votre signalement.
-      </p>
-      <!-- Point d'entrée vers l'application citoyenne Symfony (adresse notée dans le README) -->
-      <a class="bouton bouton--accent" href="http://127.0.0.1:8000/signalements/nouveau">
-        Signaler un problème
-      </a>
+      <p>Lampadaire éteint, nid-de-poule, banc cassé : prévenez la mairie et suivez le traitement.</p>
+      <a class="bouton" href="http://127.0.0.1:8000/signalements/nouveau">Signaler un problème</a>
     </section>
 
-    <section class="fonctionnement" aria-labelledby="titre-fonctionnement">
+    <section aria-labelledby="titre-fonctionnement">
       <h2 id="titre-fonctionnement">Comment ça marche</h2>
-      <!-- Liste ordonnée : l'ordre des étapes fait partie du sens -->
       <ol class="etapes">
-        <li class="etape">
-          <h3>1. Je signale</h3>
-          <p>Je décris le problème, je choisis une catégorie et le quartier concerné.</p>
-        </li>
-        <li class="etape">
-          <h3>2. La mairie traite</h3>
-          <p>Un agent du service concerné prend en charge mon signalement.</p>
-        </li>
-        <li class="etape">
-          <h3>3. Je suis l'avancement</h3>
-          <p>Avec ma référence (par exemple SIG-011), je vois le statut évoluer jusqu'à la résolution.</p>
-        </li>
+        <li>Je signale le problème.</li>
+        <li>Un agent de la mairie le prend en charge.</li>
+        <li>Je suis son avancement avec ma référence.</li>
       </ol>
-      <a class="bouton bouton--accent" href="http://127.0.0.1:8000/signalements/nouveau">
-        Signaler un problème
-      </a>
     </section>
 
-    <section class="faq" aria-labelledby="titre-faq">
+    <section aria-labelledby="titre-faq">
       <h2 id="titre-faq">Questions fréquentes</h2>
+      <p id="faq-etat" role="status"></p>
 
-      <!-- Annonce l'état du chargement aux lecteurs d'écran -->
-      <p class="faq__etat" role="status" aria-live="polite"></p>
-
-      <!-- Contenu de secours : reste affiché si le fichier faq.json ne se charge pas -->
-      <div class="faq__liste" id="faq-liste">
+      <!-- Contenu de secours : reste affiché si faq.json ne se charge pas -->
+      <div id="faq-liste">
         <details>
           <summary>C'est une urgence ?</summary>
-          <p>Novaria Signal ne traite pas les urgences. En cas de danger immédiat, appelez le 112.</p>
-        </details>
-        <details>
-          <summary>Comment contacter la mairie ?</summary>
-          <p>Par téléphone au 01 23 45 67 89 (numéro fictif), du lundi au vendredi de 9 h à 17 h.</p>
+          <p>En cas de danger immédiat, appelez le 112.</p>
         </details>
       </div>
 
-      <!-- Affiché seulement en cas d'échec du chargement -->
-      <div class="faq__erreur" role="alert" hidden>
-        <p>Les questions fréquentes n'ont pas pu être chargées.</p>
-        <button class="bouton bouton--secondaire faq__reessayer" type="button">Réessayer</button>
+      <div id="faq-erreur" hidden>
+        <p>Les questions n'ont pas pu être chargées.</p>
+        <button id="faq-reessayer" type="button">Réessayer</button>
       </div>
     </section>
 
   </main>
 
-  <footer class="site-footer">
-    <p>Novaria Signal – service de la ville d'UrbanHub. Données de démonstration fictives.</p>
+  <footer>
+    <p>Novaria Signal – données de démonstration fictives.</p>
   </footer>
 </body>
 
