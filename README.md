@@ -85,4 +85,4 @@ Voir `.env.example` de chaque dossier. **Aucun secret n'est versionné** : `.env
 
 ## 10. Usage de l'IA
 
-<Ce que vous avez fait avec une IA, pour quoi, et comment vous l'avez vérifié – selon la consigne du formateur.>
+Ce que vous avez fait avec une IA, pour quoi, et comment vous l'avez vérifié – selon la consigne du formateur.

@@ -2,8 +2,7 @@
 
 document.documentElement.classList.add('js');
 
-/* ───────────── Menu mobile ───────────── */
-
+// ----- Menu mobile -----
 const boutonMenu = document.querySelector('.menu-bouton');
 const menu = document.getElementById('menu-principal');
 
@@ -33,10 +32,9 @@ if (boutonMenu && menu) {
 
 /* ───────────── FAQ chargée depuis faq.json ───────────── */
 
-const zoneEtat = document.querySelector('.faq__etat');
-const zoneListe = document.getElementById('faq-liste');
-const zoneErreur = document.querySelector('.faq__erreur');
-const boutonReessayer = document.querySelector('.faq__reessayer');
+boutonMenu.addEventListener('click', () => {
+  basculerMenu(boutonMenu.getAttribute('aria-expanded') !== 'true');
+});
 
 // Crée une question avec textContent (jamais innerHTML : le JSON est une donnée, pas du code)
 function creerQuestion({ question, answer }) {
@@ -54,7 +52,10 @@ function afficherErreur() {
   zoneErreur.hidden = false;
 }
 
-let chargementEnCours = false;
+// ----- FAQ chargée depuis faq.json -----
+const etat = document.getElementById('faq-etat');
+const liste = document.getElementById('faq-liste');
+const erreur = document.getElementById('faq-erreur');
 
 async function chargerFaq() {
   if (chargementEnCours) return;
@@ -70,19 +71,24 @@ async function chargerFaq() {
     if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
 
     const questions = await reponse.json();
-    if (!Array.isArray(questions)) throw new Error('Format inattendu');
 
-    zoneListe.replaceChildren(...questions.map(creerQuestion));
-    zoneEtat.textContent = questions.length ? '' : 'Aucune question pour le moment.';
-  } catch (erreur) {
-    afficherErreur();
-  } finally {
-    chargementEnCours = false;
-    boutonReessayer.disabled = false;
+    liste.replaceChildren(); // on enlève le contenu de secours
+    for (const q of questions) {
+      const details = document.createElement('details');
+      const resume = document.createElement('summary');
+      const texte = document.createElement('p');
+      resume.textContent = q.question; // textContent, jamais innerHTML
+      texte.textContent = q.answer;
+      details.append(resume, texte);
+      liste.append(details);
+    }
+    etat.textContent = '';
+  } catch (e) {
+    // Échec : le contenu de secours reste, on affiche le message et « Réessayer »
+    etat.textContent = '';
+    erreur.hidden = false;
   }
 }
 
-if (zoneEtat && zoneListe && zoneErreur && boutonReessayer) {
-  boutonReessayer.addEventListener('click', chargerFaq);
-  chargerFaq();
-}
+document.getElementById('faq-reessayer').addEventListener('click', chargerFaq);
+chargerFaq();
