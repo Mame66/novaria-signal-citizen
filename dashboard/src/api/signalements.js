@@ -29,6 +29,7 @@ export async function listerSignalements(filtres, { profil, signal }) {
   const parametres = new URLSearchParams();
   if (filtres.quartier) parametres.set('district', filtres.quartier);
   if (filtres.statut) parametres.set('status', filtres.statut);
+  if (filtres.q) parametres.set('q', filtres.q);
   const requete = parametres.toString();
   const donnees = await requeteApi('/signalements' + (requete ? `?${requete}` : ''), { profil, signal });
   return donnees.data.map(versSignalement);

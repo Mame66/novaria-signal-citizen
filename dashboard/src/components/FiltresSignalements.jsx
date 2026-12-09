@@ -4,6 +4,15 @@ export default function FiltresSignalements({ filtres, onChange }) {
   return (
     <div className="filtres">
       <label>
+        Recherche
+        <input
+          type="search"
+          value={filtres.q}
+          placeholder="Titre ou référence"
+          onChange={(e) => onChange({ ...filtres, q: e.target.value })}
+        />
+      </label>
+      <label>
         Quartier
         <select
           value={filtres.quartier}

@@ -49,7 +49,8 @@ section {
 
 h2 { margin-top: 0; color: var(--couleur-primaire); }
 
-.filtres { display: flex; gap: 1rem; margin-bottom: 1rem; }
+.filtres { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+input { font: inherit; padding: 0.4rem; }
 
 .liste { list-style: none; padding: 0; margin: 0; }
 .liste li { margin-bottom: 0.5rem; }

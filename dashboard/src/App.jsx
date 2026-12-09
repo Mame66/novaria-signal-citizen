@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { listerSignalements, lireSignalement, lireStatistiques } from './api/signalements.js';
 import { useRequete } from './hooks/useRequete.js';
+import { useValeurDifferee } from './hooks/useValeurDifferee.js';
 import EtatRequete from './components/EtatRequete.jsx';
 import FiltresSignalements from './components/FiltresSignalements.jsx';
 import ListeSignalements from './components/ListeSignalements.jsx';
@@ -9,7 +10,7 @@ import PanneauStatistiques from './components/PanneauStatistiques.jsx';
 
 export default function App() {
   const [profil, setProfil] = useState('agent');
-  const [filtres, setFiltres] = useState({ quartier: '', statut: '' });
+  const [filtres, setFiltres] = useState({ quartier: '', statut: '', q: '' });
   const [idSelectionne, setIdSelectionne] = useState(null);
   const [messageDetail, setMessageDetail] = useState(null);
 
@@ -18,9 +19,11 @@ export default function App() {
     setMessageDetail(null);
   }
 
+  const recherche = useValeurDifferee(filtres.q, 300);
+
   const liste = useRequete(
-    (signal) => listerSignalements(filtres, { profil, signal }),
-    [filtres.quartier, filtres.statut, profil]
+    (signal) => listerSignalements({ ...filtres, q: recherche }, { profil, signal }),
+    [filtres.quartier, filtres.statut, recherche, profil]
   );
   const detail = useRequete(
     (signal) => (idSelectionne ? lireSignalement(idSelectionne, { profil, signal }) : Promise.resolve(null)),
