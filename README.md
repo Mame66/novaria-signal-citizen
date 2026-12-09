@@ -1,88 +1,121 @@
-# Novaria Signal – Citizen (BC01) · Équipe <nom>
+# Novaria Signal – Citizen (BC01)
 
-> Modèle de README à copier à la racine de votre dépôt. Remplacez tout ce qui est entre `< >`.
-> **Test de reprise du 9 décembre :** une autre équipe doit pouvoir cloner, installer et lancer
-> vos trois interfaces **avec ce seul fichier**, sans vous poser de question.
+**Équipe :** Mame66, Lyam-28
 
-## 1. Ce que contient ce dépôt
+**Projet fil rouge CDWFS3 :** création d'une landing page, d'une application citoyenne avec Symfony et d'un tableau de bord destiné aux agents avec React.
 
-| Interface | Dossier | Mission | État au <date> |
+## 1. Contenu du dépôt
+
+| Partie | Dossier | Mission | État au 09/12 |
 |---|---|---|---|
-| Landing page native | `landing/` | CIT 02 | <Réel / partiel / à faire> |
-| Vues citoyennes Twig et Symfony UX (dans l'application Symfony) | `citoyen/templates/`, `citoyen/assets/` | CIT 03 | <…> |
-| Dashboard agents React | `dashboard/` | CIT 04, CIT 05 | <…> |
-| Documentation (parcours, contrat, recette) | `docs/` | CIT 01, CIT 06 | <…> |
+| Landing page (HTML, CSS, JS) | `landing/` | CIT 02 | Terminée |
+| Application citoyenne (Twig / Symfony UX) | `citoyen/` | CIT 03 | À réaliser |
+| Dashboard React | `dashboard/` | CIT 04, CIT 05 | À réaliser |
+| Documentation (parcours, maquettes, contrat API, recette) | `docs/` | CIT 01, CIT 06 | Recette en cours |
 
-## 2. Versions requises pour lancer nos interfaces
+## 2. Versions utilisées
 
-L'API pédagogique est fournie par le kit : indiquez seulement comment la lancer (voir §5) pour tester vos interfaces.
+| Outil | Version |
+|---|---|
+| Node.js | 22.13 minimum |
+| npm | 10 |
+| PHP / Composer (pour Symfony) | 8.3 / 2 |
 
-| Outil | Version | Vérifier avec |
-|---|---|---|
-| PHP | <8.3.x> | `php -v` |
-| Composer | <2.x> | `composer -V` |
-| Symfony CLI (facultatif) | <5.x> | `symfony -V` |
-| Node.js | <22.x> | `node -v` |
-| npm | <10.x> | `npm -v` |
+## 3. Adresses des services
 
-## 3. Ports utilisés
+| Service | Adresse |
+|---|---|
+| Landing page | http://127.0.0.1:8080 |
+| Application Symfony | http://127.0.0.1:8000 (à développer) |
+| Dashboard React | http://127.0.0.1:5173 (à développer) |
+| API pédagogique | http://127.0.0.1:3001/api |
 
-| Service | Port | Qui le fournit |
-|---|---|---|
-| Landing | <8080> | nous |
-| Application citoyenne Symfony | <8000> | nous |
-| Dashboard React (Vite) | <5173> | nous |
-| API pédagogique (`api-pedagogique`) | 3001 | kit PFR, voir §6 |
+Le bouton « Signaler un problème » de la landing page redirige vers :
 
-## 4. Installation
+`http://127.0.0.1:8000/signalements/nouveau`
+
+Cette adresse correspond au serveur Symfony en local. Elle devra être adaptée selon l'environnement utilisé.
+
+## 4. Installation du projet
+
+Cloner le dépôt et accéder au dossier :
 
 ```bash
-git clone <url>
-cd <dépôt>
-cp dashboard/.env.example dashboard/.env.local
-cd citoyen && composer install && cd ..
-cd dashboard && npm install && cd ..
+git clone https://github.com/Mame66/novaria-signal-citizen.git
+cd novaria-signal-citizen
 ```
 
-## 5. Lancement
+## 5. Lancement du projet
+
+**Landing page**
+
+Depuis la racine du dépôt, exécuter :
 
 ```bash
-# Terminal 1 – application citoyenne
-cd citoyen && symfony serve --port=8000      # ou : php -S 127.0.0.1:8000 -t public
-# Terminal 2 – dashboard
-cd dashboard && npm run dev
-# Terminal 3 – API pédagogique, depuis le kit : node api-pedagogique/server.mjs
+npx serve landing -l 8080
 ```
 
-Comptes et jetons de test : <où les trouver – jamais de mot de passe réel dans le dépôt>.
+Puis ouvrir l'adresse suivante dans le navigateur :
 
-## 6. Réel ou simulé ? (Citizen ↔ API)
+http://127.0.0.1:8080
 
-| Route du contrat (`docs/contrat-api.yaml`) | État | Depuis le | Remarque |
-|---|---|---|---|
-| `GET /signalements` | <Réel (API pédagogique) / Simulé (donnée en dur)> | <date> | <écart absorbé par l'adaptateur…> |
-| `GET /signalements/{id}` | <…> | | |
-| `PATCH /signalements/{id}` | <…> | | |
-| `GET /stats` | <…> | | |
+Il est nécessaire de passer par un serveur local plutôt que d'ouvrir directement le fichier `index.html`, car la FAQ ne fonctionne pas correctement en accès direct (`file://`).
 
-Changer d'API (autre port, autre serveur) : modifier `VITE_API_CIBLE` dans `dashboard/.env.local` puis relancer Vite.
-Aucun composant n'est modifié : seuls le client et l'adaptateur connaissent l'API.
+**API pédagogique**
+
+Depuis le dossier du kit :
+
+```bash
+cd PFR_Front_Kit_Equipe
+node api-pedagogique/server.mjs
+```
+
+Jetons disponibles pour les tests :
+
+- `demo-citoyen`
+- `demo-agent`
+- `demo-lecteur`
+
+L'authentification se fait avec l'en-tête suivant :
+
+`Authorization: Bearer <jeton>`
+
+## 6. État de l'API
+
+| Route | État |
+|---|---|
+| `GET /signalements` | À développer |
+| `POST /signalements` | À développer |
+| `GET /signalements/{id}` | À développer |
+| `PATCH /signalements/{id}` | À développer |
+| `GET /stats` | À développer |
+
+Pour le moment, les interfaces ne communiquent pas encore avec l'API. La landing page utilise uniquement le fichier `landing/faq.json` pour afficher sa FAQ.
 
 ## 7. Variables d'environnement
 
-Voir `.env.example` de chaque dossier. **Aucun secret n'est versionné** : `.env.local` est dans `.gitignore`.
+Les exemples de configuration sont disponibles dans :
 
-## 8. Recette
+- `citoyen/.env.example`
+- `dashboard/.env.example`
 
-- Fiche d'essais : `docs/recette.md` (commit testé, statut Réussi / Échec / Simulé / Bloqué, preuve).
-- Vérification automatisée (facultative) : `npx playwright test` – voir `verification/`.
+Aucune information confidentielle n'est enregistrée dans le dépôt. Le fichier `.env.local` est ignoré par Git.
 
-## 9. Limites connues et prochaines actions
+## 8. Tests et recette
 
-| Limite | Impact | Action prévue | Qui | Pour quand |
-|---|---|---|---|---|
-| <…> | | | | |
+Les différents tests sont répertoriés dans `docs/recette.md`.
+
+Pour vérifier le comportement de la FAQ lorsque le fichier de données est inaccessible, il est possible de renommer temporairement `landing/faq.json` ou de bloquer la requête depuis l'onglet Réseau des outils de développement du navigateur.
+
+## 9. Points restant à réaliser
+
+| Point | Travail à effectuer | Responsable |
+|---|---|---|
+| Application Symfony non développée | Créer les vues Twig (CIT 03) | Mame66 |
+| Dashboard non développé | Mettre en place le squelette React (CIT 04) | Lyam-28 |
+| Adresse Symfony définie directement dans la landing page | Prévoir une configuration adaptée aux différents environnements | Équipe |
+| Recette incomplète | Terminer les tests dans `docs/recette.md` | Équipe |
 
 ## 10. Usage de l'IA
 
-Ce que vous avez fait avec une IA, pour quoi, et comment vous l'avez vérifié – selon la consigne du formateur.
+Nous avons utilisé Claude comme outil d'aide pour la rédaction de la documentation, la réalisation des maquettes et certaines parties du code JavaScript. Le code a ensuite été retravaillé et adapté aux besoins du projet.

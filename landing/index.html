@@ -29,14 +29,14 @@
 
     <section class="hero" aria-labelledby="titre-principal">
       <h1 id="titre-principal">Un problème dans votre rue ? Signalez-le à la mairie.</h1>
-      <p>Lampadaire éteint, nid-de-poule, banc cassé : prévenez la mairie et suivez le traitement.</p>
-      <a class="bouton" href="http://127.0.0.1:8000/signalements/nouveau">Signaler un problème</a>
+      <p class="hero__texte">Lampadaire éteint, nid-de-poule, banc cassé : prévenez la mairie et suivez le traitement.</p>
+      <a class="bouton bouton--accent" href="http://127.0.0.1:8000/signalements/nouveau">Signaler un problème</a>
     </section>
 
-    <section aria-labelledby="titre-fonctionnement">
+    <section class="fonctionnement" aria-labelledby="titre-fonctionnement">
       <h2 id="titre-fonctionnement">Comment ça marche</h2>
       <!-- Liste ordonnée : l'ordre des étapes fait partie du sens -->
-      <ul class="etapes">
+      <ol class="etapes">
         <li class="etape">
           <h3>1. Je signale</h3>
           <p>Je décris le problème, je choisis une catégorie et le quartier concerné.</p>
@@ -49,13 +49,13 @@
           <h3>3. Je suis l'avancement</h3>
           <p>Avec ma référence (par exemple SIG-011), je vois le statut évoluer jusqu'à la résolution.</p>
         </li>
-      </ul>
+      </ol>
       <a class="bouton bouton--accent" href="http://127.0.0.1:8000/signalements/nouveau">
         Signaler un problème
       </a>
     </section>
 
-    <section aria-labelledby="titre-faq">
+    <section class="faq" aria-labelledby="titre-faq">
       <h2 id="titre-faq">Questions fréquentes</h2>
       <p id="faq-etat" role="status"></p>
 
@@ -69,13 +69,13 @@
 
       <div id="faq-erreur" hidden>
         <p>Les questions n'ont pas pu être chargées.</p>
-        <button id="faq-reessayer" type="button">Réessayer</button>
+        <button id="faq-reessayer" class="bouton bouton--secondaire" type="button">Réessayer</button>
       </div>
     </section>
 
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <p>Novaria Signal – données de démonstration fictives.</p>
   </footer>
 </body>

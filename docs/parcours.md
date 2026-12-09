@@ -46,7 +46,7 @@ Statuts (contrat API) : `submitted` → `in_progress` ou `rejected` ; `in_progre
 
 ## 5. Maquettes annotées mobile first
 
-Fichiers (360 px) : `docs/maquettes/formulaire-depot`, `docs/maquettes/suivi`, `docs/maquettes/liste-agent`.
+Fichiers (360 px) : `docs/maquettes/1 · Formulaire de dépôt.png`, `docs/maquettes/2 · Page de suivi.png`, `docs/maquettes/3 · Liste agent.png`.
 
 - Ordre de lecture = ordre de la touche Tab (lien d'évitement en premier).
 - Focus toujours visible ; boutons d'au moins 44 px de haut.
@@ -72,5 +72,3 @@ Fichiers (360 px) : `docs/maquettes/formulaire-depot`, `docs/maquettes/suivi`, `
 Cas d'échec : CA-03, CA-05, CA-07, CA-08, CA-09, CA-10.
 
 ## 7. Contrat d'interface
-
-Voir `docs/contrat-api.yaml`. Relu par : <prénom de mon binôme>. Date : 02/12/2026.
