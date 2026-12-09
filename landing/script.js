@@ -1,7 +1,5 @@
 // Novaria Signal – landing page (JavaScript natif, sans framework)
 
-// Amélioration progressive : le CSS ne replie le menu que si cette classe est présente.
-// Sans JavaScript, la navigation reste visible et utilisable.
 document.documentElement.classList.add('js');
 
 /* ───────────── Menu mobile ───────────── */
@@ -21,7 +19,6 @@ if (boutonMenu && menu) {
     basculerMenu(boutonMenu.getAttribute('aria-expanded') !== 'true');
   });
 
-  // Échap referme le menu et rend le focus au bouton
   document.addEventListener('keydown', (evenement) => {
     if (evenement.key === 'Escape' && boutonMenu.getAttribute('aria-expanded') === 'true') {
       basculerMenu(false);
@@ -29,7 +26,6 @@ if (boutonMenu && menu) {
     }
   });
 
-  // Un clic sur un lien du menu le referme
   menu.addEventListener('click', (evenement) => {
     if (evenement.target.closest('a')) basculerMenu(false);
   });
@@ -54,7 +50,6 @@ function creerQuestion({ question, answer }) {
 }
 
 function afficherErreur() {
-  // Le contenu de secours du HTML reste affiché ; on ajoute un message et « Réessayer »
   zoneEtat.textContent = '';
   zoneErreur.hidden = false;
 }
@@ -62,7 +57,7 @@ function afficherErreur() {
 let chargementEnCours = false;
 
 async function chargerFaq() {
-  if (chargementEnCours) return; // évite deux requêtes si on clique plusieurs fois
+  if (chargementEnCours) return;
   chargementEnCours = true;
   zoneErreur.hidden = true;
   boutonReessayer.disabled = true;
@@ -70,9 +65,8 @@ async function chargerFaq() {
 
   try {
     const reponse = await fetch('faq.json', {
-      signal: AbortSignal.timeout(5000), // au-delà de 5 s, on passe en erreur
+      signal: AbortSignal.timeout(5000),
     });
-    // fetch ne rejette pas sur un 404 : c'est à nous de tester le statut
     if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
 
     const questions = await reponse.json();
