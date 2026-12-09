@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Signaler un problème{% endblock %}
+
+{% block body %}
+    <h1>Signaler un problème</h1>
+
+    {# #}
+    {% if form.vars.submitted and not form.vars.valid %}
+        <div class="recapitulatif" role="alert" tabindex="-1">
+            <h2>Le signalement n'a pas été envoyé : vérifiez les points suivants.</h2>
+            <ul>
+                {% for erreur in form.vars.errors %}
+                    <li>{{ erreur.message }}</li>
+                {% endfor %}
+                {% for enfant in form.children|filter(e => not e.vars.valid) %}
+                    <li><a href="#{{ enfant.vars.id }}">{{ (enfant.vars.errors|first).message }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <p>Tous les champs sont obligatoires.</p>
+
+    {{ form_start(form, {attr: {
+        novalidate: 'novalidate',
+        'data-controller': 'formulaire',
+        'data-action': 'submit->formulaire#soumettre'
+    }}) }}
+        {{ form_row(form.titre) }}
+        {{ form_row(form.categorie) }}
+        {{ form_row(form.quartier) }}
+        {{ form_row(form.description, {attr: {
+            'data-formulaire-target': 'description',
+            'data-action': 'input->formulaire#compter'
+        }}) }}
+        <p class="compteur" data-formulaire-target="compteur" aria-live="polite"></p>
+
+        <button type="submit" class="bouton" data-formulaire-target="bouton">Envoyer le signalement</button>
+    {##}
+    {{ form_end(form) }}
+{% endblock %}

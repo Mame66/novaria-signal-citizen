@@ -1,0 +1,7 @@
+<turbo-frame id="statut-signalement">
+    {% if erreur %}
+        <p role="status">Statut momentanément indisponible, nouvel essai dans quelques secondes.</p>
+    {% else %}
+        {{ include('signalement/_contenu_statut.html.twig') }}
+    {% endif %}
+</turbo-frame>

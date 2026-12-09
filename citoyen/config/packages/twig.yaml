@@ -1,0 +1,10 @@
+twig:
+    file_name_pattern: '*.twig'
+    # Thème qui ajoute aria-invalid et aria-describedby à tous les champs
+    form_themes: ['form/theme_accessible.html.twig']
+    date:
+        timezone: Europe/Paris
+
+when@test:
+    twig:
+        strict_variables: true

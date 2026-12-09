@@ -1,0 +1,22 @@
+{# #}
+{% use 'form_div_layout.html.twig' %}
+
+{% block form_row %}
+    {%- set aide = help ? id ~ '_help' : null -%}
+    {%- set erreur = errors|length ? id ~ '_erreur' : null -%}
+    {%- set decrit = [aide, erreur]|filter(v => v)|join(' ') -%}
+    {%- set attr_a11y = decrit ? {'aria-describedby': decrit} : {} -%}
+    {%- if erreur -%}
+        {%- set attr_a11y = attr_a11y|merge({'aria-invalid': 'true'}) -%}
+    {%- endif -%}
+    <div class="champ{{ erreur ? ' champ--erreur' }}">
+        {{ form_label(form) }}
+        {{ form_help(form) }}
+        {{ form_widget(form, {attr: attr|merge(attr_a11y)}) }}
+        {% if erreur %}
+            <div id="{{ erreur }}" class="erreur-champ">
+                {{ form_errors(form) }}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
