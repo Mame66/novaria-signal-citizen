@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Suivi du signalement{% endblock %}
+
+{% block body %}
+    {% if erreur %}
+        <h1>Suivi du signalement</h1>
+        <div class="message message--erreur" role="alert">
+            <p>Impossible d'afficher ce signalement pour le moment.</p>
+            <a class="bouton" href="{{ path('signalement_suivi', {id: id}) }}">Réessayer</a>
+        </div>
+    {% else %}
+        <h1>{{ signalement.title }}</h1>
+
+        <div class="reference">
+            <p>Référence à conserver</p>
+            <p class="reference__numero">{{ signalement.reference }}</p>
+        </div>
+
+        <p>Quartier : {{ signalement.district }} · déposé le {{ signalement.created_at|date('d/m/Y à H:i') }}</p>
+        <p>{{ signalement.description }}</p>
+
+        {##}
+        <div data-controller="actualisation" data-actualisation-intervalle-value="10000">
+            <turbo-frame id="statut-signalement" data-actualisation-target="cadre"
+                         src="{{ path('signalement_statut', {id: signalement.id}) }}">
+                {{ include('signalement/_contenu_statut.html.twig') }}
+            </turbo-frame>
+        </div>
+
+        <p><a href="{{ path('signalement_liste') }}">Voir tous mes signalements</a></p>
+    {% endif %}
+{% endblock %}

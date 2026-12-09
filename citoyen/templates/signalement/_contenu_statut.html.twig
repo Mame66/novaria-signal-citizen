@@ -1,0 +1,9 @@
+<p>
+    Statut : <span class="statut statut--{{ signalement.status }}">{{ libelles[signalement.status] }}</span>
+</p>
+<h2>Historique</h2>
+<ol class="historique">
+    {% for etape in signalement.history %}
+        <li>{{ etape.at|date('d/m/Y à H:i') }} – {{ libelles[etape.status] }}</li>
+    {% endfor %}
+</ol>

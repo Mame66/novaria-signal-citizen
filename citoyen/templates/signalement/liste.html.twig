@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes signalements{% endblock %}
+
+{% block body %}
+    <h1>Mes signalements</h1>
+
+    {% if erreur %}
+        <div class="message message--erreur" role="alert">
+            <p>Impossible d'afficher vos signalements pour le moment.</p>
+            <a class="bouton" href="{{ path('signalement_liste') }}">Réessayer</a>
+        </div>
+    {% elseif signalements is empty %}
+        <p role="status">Vous n'avez encore fait aucun signalement.</p>
+        <a class="bouton" href="{{ path('signalement_nouveau') }}">Signaler un problème</a>
+    {% else %}
+        <ul class="liste">
+            {% for s in signalements %}
+                <li class="carte">
+                    <a href="{{ path('signalement_suivi', {id: s.id}) }}">{{ s.reference }} – {{ s.title }}</a>
+                    <p>
+                        Statut : <span class="statut statut--{{ s.status }}">{{ libelles[s.status] }}</span>
+                        · {{ s.district }} · déposé le {{ s.created_at|date('d/m/Y à H:i') }}
+                    </p>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}
