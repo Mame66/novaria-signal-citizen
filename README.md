@@ -32,7 +32,6 @@
 | Dashboard React | http://127.0.0.1:5173 |
 | API pédagogique | http://127.0.0.1:3001/api |
 
-Le bouton « Signaler un problème » de la landing page redirige vers `http://127.0.0.1:8000/signalements/nouveau`. Cette adresse correspond au serveur Symfony en local et devra être adaptée selon l'environnement.
 
 ## 4. Installation du projet
 
@@ -41,7 +40,7 @@ git clone https://github.com/Mame66/novaria-signal-citizen.git
 cd novaria-signal-citizen
 ```
 
-L'API pédagogique n'est pas dans le dépôt : dézipper `PFR_Front_Kit_Equipe.zip` (fourni par le formateur) à côté du dépôt.
+L'API pédagogique n'est pas dans le dépôt : dézipper `PFR_Front_Kit_Equipe.zip` dans le dossier `api/` pour obtenir le projet Node.js.
 
 **Application Symfony**
 
@@ -59,8 +58,6 @@ cp .env.example .env.local
 npm install
 cd ..
 ```
-
-La landing page n'a rien à installer.
 
 ## 5. Lancement du projet
 
@@ -93,8 +90,6 @@ npm run dev
 npx serve landing -l 8080
 ```
 
-**Jetons de test de l'API** (démonstration uniquement) : `demo-citoyen`, `demo-agent`, `demo-lecteur`, envoyés avec l'en-tête `Authorization: Bearer <jeton>`.
-
 ## 6. État de l'API
 
 | Route | État |
@@ -111,9 +106,8 @@ npx serve landing -l 8080
 
 ## 7. Variables d'environnement
 
-- `citoyen/.env` : adresse de l'API et jetons de démonstration (valeurs par défaut, aucun secret réel)
-- `dashboard/.env.example` : à copier en `.env.local`
-
+- `citoyen/.env` : contient l'URL de l'API pédagogique pour l'application Symfony.
+- `dashboard/.env.example` : contient les variables d'environnement pour le dashboard React. Copier ce fichier en `.env.local` 
 
 ## 8. Tests et recette
 
