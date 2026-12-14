@@ -117,8 +117,6 @@ Les différents tests sont répertoriés dans `docs/recette.md`.
 
 | Point | Travail à effectuer | Responsable |
 |---|---|---|
-| Adresse Symfony définie directement dans la landing page | Prévoir une configuration adaptée aux différents environnements | Équipe |
-| « Mes signalements » est lié au navigateur (session) | Pas de compte citoyen : changer de navigateur fait perdre la liste | Équipe |
 | Recette incomplète | Terminer les tests dans `docs/recette.md` | Équipe |
 
 ## 10. Usage de l'IA
