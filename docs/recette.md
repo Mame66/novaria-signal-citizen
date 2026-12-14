@@ -1,9 +1,8 @@
 # Fiche d'essais versionnée – Équipe Mame66 & Lyam-28
 
-> Chaque essai renvoie à un critère du Chantier 1 (`docs/parcours.md`) et au **commit testé**.
 
-**Version testée :** `<hash court>` sur la branche `fix/landing` · **Date :** 09/12/2026 · **Testeur :** <Mame ou Lyam>
-**Environnement :** Node 22, navigateurs <Chrome + Firefox/Edge>
+
+**Date :** 09/12/2026 · **Testeur :** <Mame ou Lyam>
 
 ## Statuts possibles
 
@@ -27,6 +26,38 @@
 | E-07 | CA-03 | FAQ en panne (requête bloquée ou fichier renommé) | la question de secours (112) reste, message d'erreur + « Réessayer » | Message et bouton affichés, question 112 conservée | Réussi  |  | – |
 | E-08 | – | Validateur W3C (validator.w3.org) | aucune erreur | |         |  | |
 | E-09 | CA-02 | Bouton « Signaler un problème » | le lien pointe vers `127.0.0.1:8000/signalements/nouveau` | |         | | |
+## Essais – Application citoyenne Symfony (CIT 03)
+
+| ID | Critère | Parcours / action | Résultat attendu | Résultat observé | Statut | Preuve | Action corrective |
+|---|---|---|---|---|---|---|---|
+| E-10 | CA-04 | Formulaire rempli correctement, envoi | redirection 303 vers le suivi : référence SIG-xxx et statut « Déposé » | SIG-011 créé, visible dans « Mes signalements » avec le statut « Déposé » | Réussi | capture | – |
+| E-11 | CA-05 | Titre de 3 caractères, envoi (onglet Réseau ouvert) | réponse 422, erreur sous le titre, autres saisies conservées, focus sur le récapitulatif | | | onglet Réseau | |
+| E-12 | – | Inspecteur sur le champ en erreur | `aria-invalid="true"` et `aria-describedby` vers l'aide et l'erreur | | | capture inspecteur | |
+| E-13 | – | F5 sur la page de suivi après un envoi | aucun nouveau signalement créé | | | onglet Réseau | |
+| E-14 | – | Réseau « 3G lente », double clic sur « Envoyer » | une seule requête POST | | | onglet Réseau | |
+| E-15 | – | Envoi invalide (422) puis valide | le champ caché `idempotence` garde la même valeur ; un seul signalement créé | | | inspecteur | |
+| E-16 | – | Titre `<img src=x onerror=alert(1)>` | texte affiché tel quel dans le suivi, aucune popup | | | capture | |
+| E-17 | – | « Mes signalements » dans un nouveau navigateur | message « Vous n'avez encore fait aucun signalement » + lien | | | capture | |
+
+## Essais – Dashboard React (CIT 04 et CIT 05)
+
+| ID | Critère | Parcours / action | Résultat attendu | Résultat observé | Statut | Preuve | Action corrective |
+|---|---|---|---|---|---|--|---|
+| E-18 | – | Filtres quartier « Centre » + statut « Nouveau » | seuls les signalements correspondants s'affichent | | |  | |
+| E-19 | – | Taper « lampadaire » dans la recherche | une seule requête dans l'onglet Réseau, après la pause de frappe | | |  | |
+| E-20 | CA-06 | Profil Agent, « Prendre en charge » | statut « En cours » affiché seulement après la réponse du serveur | | |  | |
+| E-21 | – | Double clic sur « Prendre en charge » | une seule requête PATCH | | | onglet Réseau | |
+| E-22 | CA-07 | Profil Élu, ouvrir un signalement | aucun bouton d'action | | |  | |
+| E-23 | CA-08 | Profil Non connecté | « Vous n'êtes pas connecté… », sans bouton Réessayer | | |  | |
+| E-24 | CA-09 | Deux onglets, même signalement, « Prendre en charge » dans les deux | le second affiche le message de conflit (409) et le statut réel | | |  | |
+| E-25 | CA-10 | Dashboard avec `?panne=1` | message de panne + Réessayer, aucun faux succès | | |  | |
+| E-26 | CA-12 | Panneau Statistiques | la date de calcul est affichée | | |  | |
+
+## Essai de bout en bout
+
+| ID | Parcours / action | Résultat attendu | Résultat observé | Statut | Preuve | Action corrective |
+|---|---|---|---|---|--|---|
+| E-SIG | Landing → dépôt dans Symfony (envoi invalide puis valide) → « Prendre en charge » dans le dashboard → page de suivi citoyenne | la même référence dans les trois interfaces ; le statut passe à « En cours de traitement » sur le suivi sans recharger la page (sous 10 s) | | |  | |
 
 ## Test croisé de reprise via le README
 
