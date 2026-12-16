@@ -109,7 +109,16 @@ npx serve landing -l 8080
 - `citoyen/.env` : contient l'URL de l'API pédagogique pour l'application Symfony.
 - `dashboard/.env.example` : contient les variables d'environnement pour le dashboard React. Copier ce fichier en `.env.local` 
 
-## 8. Tests et recette
+## 8**Test automatisé (Playwright)** : avec les 4 services lancés, depuis la racine du dépôt :
+
+```bash
+npm install
+npx playwright install chromium   # une seule fois par poste
+npx playwright test -c verification
+```
+
+Résultat attendu : `2 passed`.. Tests et recette
+
 
 Les différents tests sont répertoriés dans `docs/recette.md`.
 
