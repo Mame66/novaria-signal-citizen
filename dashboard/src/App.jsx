@@ -40,7 +40,7 @@ export default function App() {
   return (
     <>
       <header className="entete">
-        <h1>Novaria Signal – Dashboard</h1>
+        <h1><a href="http://127.0.0.1:8080/">Novaria Signal</a> – Dashboard</h1>
         <label>
           Profil
           <select value={profil} onChange={(e) => setProfil(e.target.value)}>

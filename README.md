@@ -32,6 +32,7 @@
 | Dashboard React | http://127.0.0.1:5173 |
 | API pédagogique | http://127.0.0.1:3001/api |
 
+Les liens entre interfaces sont écrits en dur pour l'environnement local : la landing renvoie vers Symfony (`127.0.0.1:8000`) et vers le dashboard (`127.0.0.1:5173`), Symfony et le dashboard renvoient vers la landing (`127.0.0.1:8080`). Ces adresses devront être adaptées selon l'environnement.
 
 ## 4. Installation du projet
 
@@ -40,8 +41,7 @@ git clone https://github.com/Mame66/novaria-signal-citizen.git
 cd novaria-signal-citizen
 ```
 
-L'API pédagogique n'est pas dans le dépôt : dézipper `PFR_Front_Kit_Equipe.zip` dans le dossier `api/` pour obtenir le projet Node.js.
-
+L'API pédagogique n'est pas dans le dépôt : dézipper `PFR_Front_Kit_Equipe.zip` dans le dossier `api/` pour obtenir le projet Node.js.L'API pédagogique n'est pas dans le dépôt : dézipper `PFR_Front_Kit_Equipe.zip` **à côté** du dossier `novaria-signal-citizen`, pas dedans.
 **Application Symfony**
 
 ```bash

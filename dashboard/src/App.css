@@ -35,6 +35,7 @@ button, select { font: inherit; }
 }
 
 .entete h1 { margin: 0; font-size: 1.3rem; color: var(--couleur-primaire); }
+.entete h1 a { color: inherit; }
 
 label { display: flex; flex-direction: column; gap: 0.25rem; font-weight: bold; }
 select { padding: 0.4rem; }
